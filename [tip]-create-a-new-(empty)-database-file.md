@@ -1,0 +1,1 @@
+Access DDL does not have a way to CREATE DATABASE. However, we can use the (free) [msaccessdb](https://pypi.org/project/msaccessdb/) package to accomplish that.
