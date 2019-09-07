@@ -1,6 +1,6 @@
 Microsoft added support for 64-bit integer (BIGINT) columns to Access 2016 version 16.0.7812, calling them "Large Number" fields. Unfortunately, the Access 2016 version of the ACE ODBC Driver remains at version 16.0.4513, so it cannot work with Access 2016 databases that have been converted to support BIGINT columns.
 
-Also, as it happens, pandas creates integer columns as `numpy.int64`, even if they are created by `read_sql_query` pulling data from a (32-bit) `int` column. So, to avoid hassles in the majority of cases, this dialect will create a 32-bit integer ("Long Integer" in Access parlance) and try to write the values into it.
+Also, as it happens, pandas creates integer columns as `numpy.int64`, even if they are created by `read_sql_query` pulling data from a (32-bit) `int` column. So, to avoid hassles in the majority of cases, this dialect will create a 32-bit integer column ("Long Integer" in Access parlance) and try to write the values into it.
 
 So, this works fine:
 
