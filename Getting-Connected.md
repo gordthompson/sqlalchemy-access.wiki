@@ -37,6 +37,7 @@ from sqlalchemy import create_engine
 connection_string = (
     r'DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};'
     r'DBQ=C:\Users\Public\test\sqlalchemy-access\sqlalchemy_test.accdb;'
+    r'ExtendedAnsiSQL=1;'
 )
 connection_url = f"access+pyodbc:///?odbc_connect={urllib.parse.quote_plus(connection_string)}"
 engine = create_engine(connection_url)
