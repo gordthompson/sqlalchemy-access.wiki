@@ -7,3 +7,4 @@ Contents:
   - [[pandas] working with 64 bit integer (BIGINT) values](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-working-with-64-bit-integer-(BIGINT)-values)
   - [[pandas] writing BLOB columns with to_sql](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-writing-BLOB-columns-with-to_sql)
   - [[tip] create a new (empty) database file](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-create-a-new-(empty)-database-file)
+  - [[tip] use ExtendedAnsiSQL](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-use-ExtendedAnsiSQL)
