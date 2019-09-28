@@ -16,11 +16,13 @@ df = pd.DataFrame([(12345678901,),], columns=['column1'])
 df.to_sql("my_table", engine, if_exists="replace", index=False)
 ```
 
-... because 12345678901 is too large to fit into a 32-bit signed integer. The workaround is to convert the DataFrame column from `int64` to `str` to store that column as text.
-
+... because 12345678901 is too large to fit into a 32-bit signed integer. One workaround would be to specify the column type as ShortText:
 
 ```python
+import pandas as pd
+import sqlalchemy_access as sa_a
+
 df = pd.DataFrame([(12345678901,),], columns=['column1'])
-df = df.astype({'column1': numpy.str})
-df.to_sql("my_table", engine, if_exists="replace", index=False)
+dtype_dict = {'column1': sa_a.ShortText(20)})
+df.to_sql("my_table", engine, if_exists="replace", index=False, dtype=dtype_dict)
 ```
