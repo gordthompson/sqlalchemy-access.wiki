@@ -1,7 +1,7 @@
 | Name | Comments |
 | ---- | --------
 | AutoNumber | "Long Integer"-type only
-| Byte(n) | 1 ≤ n ≤ 255
+| Byte | -128 ≤ value ≤ 127
 | Char(n) | fixed-length Unicode, padded with spaces,  1 ≤ n ≤ 255
 | Currency |
 | DateTime |
