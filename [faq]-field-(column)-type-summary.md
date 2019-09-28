@@ -1,0 +1,25 @@
+| Name | Comments |
+| ---- | --------
+| AutoNumber | "Long Integer"-type only
+| Byte(n) | 1 ≤ n ≤ 255
+| Char(n) | fixed-length Unicode, padded with spaces,  1 ≤ n ≤ 255
+| Currency |
+| DateTime |
+| Decimal(m, n) | m = precision, n = scale
+| Double | 64-bit IEEE floating point
+| Integer | 16-bit signed integer, -32_768 ≤ value ≤ 32_767
+| LongInteger | 32-bit signed integer, -2_147_483_648 ≤ value ≤ 2_147_483_647
+| LongText | was: "Memo"
+| OleObject | large raw binary object (**not** automatically OLE-encoded)
+| ReplicationID | a.k.a. "UUID"
+| ShortText(n) | 1 ≤ n ≤ 255
+| Single | 32-bit IEEE floating point
+| YesNo |
+
+Sample usage:
+
+```python
+import sqlalchemy_access as sa_a
+
+dtype_dict = {'product': sa_a.ShortText(50), 'price': sa_a.Currency}
+```
