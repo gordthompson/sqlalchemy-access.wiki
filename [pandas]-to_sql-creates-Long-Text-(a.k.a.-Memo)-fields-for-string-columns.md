@@ -3,6 +3,9 @@ String values in a pandas DataFrame column can be larger than the maximum length
 For example:
 
 ```python
+import pandas as pd
+import sqlalchemy_access as sa_a
+
 # test data
 df = pd.DataFrame(
     [(1, 'x' * 50),
@@ -11,6 +14,8 @@ df = pd.DataFrame(
 
 # determine the length of the longest string in the column
 max_text_column_len = df.text_column.map(lambda x: len(x) if x else 0).max()
-dtype_dict = {'text_column': sqlalchemy.types.String(255)} if max_text_column_len <= 255 else None
+
+dtype_dict = {'text_column': sa_a.ShortText(255)} if max_text_column_len <= 255 else None
 
 df.to_sql("my_table", engine, if_exists="replace", index=False, dtype=dtype_dict)
+```
