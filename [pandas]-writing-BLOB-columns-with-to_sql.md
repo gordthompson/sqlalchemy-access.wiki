@@ -11,6 +11,8 @@ print(df)
 then your `to_sql` call would be
 
 ```python
+import sqlalchemy_access as sa_a
+
 df.to_sql("my_table", engine, if_exists="replace", index=False, 
-          dtype={'Photo': sqlalchemy.types.LargeBinary})
+          dtype={'Photo': sa_a.OleObject})
 ```
