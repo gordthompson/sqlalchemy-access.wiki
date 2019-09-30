@@ -28,16 +28,13 @@ engine.execute(sql)
 
 The `__visit_name__` variable inserts the correct DDL column type into the statement (`COUNTER` in this case).
 
-Note: 
-
-Due to a limitation of Access ODBC we cannot add a foreign key constraint via DDL. That is, the following ***will not*** work:
+We can also add a foreign key constraint like this:
 
 ```python
 sql = """\
 ALTER TABLE child
    ADD CONSTRAINT FK_child_ParentID
-   FOREIGN KEY CONSTRAINT (ParentID) REFERENCES
-      parent (ID)
+   FOREIGN KEY (ParentID) REFERENCES parent (ID)
    ON UPDATE CASCADE
    ON DELETE CASCADE
 """
