@@ -14,12 +14,13 @@
 | ReplicationID | a.k.a. "UUID"
 | ShortText(n) | 1 ≤ n ≤ 255
 | Single | 32-bit IEEE floating point
-| YesNo |
+| YesNo | not NULLable; inserting NULL (`None`) actually inserts `False`
 
 Sample usage:
 
 ```python
 import sqlalchemy_access as sa_a
 
-dtype_dict = {'product': sa_a.ShortText(50), 'price': sa_a.Currency}
+dtype_dict = {'product_name': sa_a.ShortText(50), 'price': sa_a.Currency}
+df.to_sql("product", engine, if_exists="replace", index=False, dtype=dtype_dict)
 ```
