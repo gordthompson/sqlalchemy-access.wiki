@@ -9,21 +9,30 @@ df = pd.DataFrame(
     [(1, 'Homer'),
     ], columns=['ID', 'ParentName'],)
 dtype_dict = {'ID': sa_a.AutoNumber, 'ParentName': sa_a.ShortText(20)}
-df.to_sql('parent', engine, if_exists='replace', index=None, dtype=dtype_dict)
+df.to_sql('parent', engine, if_exists='replace', index=False, dtype=dtype_dict)
 #
 df = pd.DataFrame(
     [(1, 1, 'Lisa'),
     ], columns=['ID', 'ParentID', 'ChildName'],)
 dtype_dict = {'ID': sa_a.AutoNumber, 'ParentID': sa_a.LongInteger, 'ChildName': sa_a.ShortText(20)}
-df.to_sql('child', engine, if_exists='replace', index=None, dtype=dtype_dict)
+df.to_sql('child', engine, if_exists='replace', index=False, dtype=dtype_dict)
 
 # now add primary keys and foreign key index
-sql = f"ALTER TABLE parent ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"
-engine.execute(sql)
-sql = f"ALTER TABLE child ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"
-engine.execute(sql)
-sql = f"CREATE INDEX IX_child_ParentID ON child (ParentID)"
-engine.execute(sql)
+sql1 = f"""\
+ALTER TABLE parent 
+ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"""
+
+sql2 = f"""\
+ALTER TABLE child 
+ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"""
+
+sql3 = f"CREATE INDEX IX_child_ParentID ON child (ParentID)"
+
+with engine.begin() as conn:
+    conn.execute(sql1)
+    conn.execute(sql2)
+    conn.execute(sql3)
+print("Indexes created.")
 ```
 
 The `__visit_name__` variable inserts the correct DDL column type into the statement (`COUNTER` in this case).
@@ -38,5 +47,7 @@ ALTER TABLE child
    ON UPDATE CASCADE
    ON DELETE CASCADE
 """
-engine.execute(sql)
+with engine.begin() as conn:
+    conn.execute(sql)
+print("FK constraint created.")
 ```
