@@ -5,11 +5,8 @@ For example, this code ...
 ```python
 import pandas as pd
 
-df = pd.DataFrame(
-    [('bacon', 5.99),
-     ('ham', 21.99),
-    ], columns=['id', 'price'],)
-df.to_sql('product', engine, if_exists='replace', index=None)
+df = pd.DataFrame([("bacon", 5.99), ("ham", 21.99),], columns=["id", "price"],)
+df.to_sql("product", engine, if_exists="replace", index=False)
 ```
 
 ... produces a table where the [id] column is `Long Text` and the [price] column is `Double`. 
@@ -22,12 +19,11 @@ If you'd prefer that the [id] column is `Short Text` and the [price] column is `
 import pandas as pd
 import sqlalchemy_access as sa_a
 
-df = pd.DataFrame(
-    [('bacon', 5.99),
-     ('ham', 21.99),
-    ], columns=['id', 'price'],)
-dtype_dict = {'id': sa_a.ShortText(20), 'price': sa_a.Currency}
-df.to_sql('product', engine, if_exists='replace', index=None, dtype=dtype_dict)
+df = pd.DataFrame([("bacon", 5.99), ("ham", 21.99),], columns=["id", "price"],)
+dtype_dict = {"id": sa_a.ShortText(20), "price": sa_a.Currency}
+df.to_sql(
+    "product", engine, if_exists="replace", index=False, dtype=dtype_dict
+)
 ```
 
 ![product2.png](https://i.stack.imgur.com/YMUxN.png)
