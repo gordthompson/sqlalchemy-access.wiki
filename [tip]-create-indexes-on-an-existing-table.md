@@ -2,20 +2,21 @@ When we create a table using `to_sql` the resulting table has no primary key or 
 
 ```python
 import pandas as pd
+import sqlalchemy as sa
 import sqlalchemy_access as sa_a
 
 # create tables via to_sql
-df = pd.DataFrame(
-    [(1, 'Homer'),
-    ], columns=['ID', 'ParentName'],)
-dtype_dict = {'ID': sa_a.AutoNumber, 'ParentName': sa_a.ShortText(20)}
-df.to_sql('parent', engine, if_exists='replace', index=False, dtype=dtype_dict)
+df = pd.DataFrame([(1, "Homer"),], columns=["ID", "ParentName"],)
+dtype_dict = {"ID": sa_a.AutoNumber, "ParentName": sa_a.ShortText(20)}
+df.to_sql("parent", engine, if_exists="replace", index=False, dtype=dtype_dict)
 #
-df = pd.DataFrame(
-    [(1, 1, 'Lisa'),
-    ], columns=['ID', 'ParentID', 'ChildName'],)
-dtype_dict = {'ID': sa_a.AutoNumber, 'ParentID': sa_a.LongInteger, 'ChildName': sa_a.ShortText(20)}
-df.to_sql('child', engine, if_exists='replace', index=False, dtype=dtype_dict)
+df = pd.DataFrame([(1, 1, "Lisa"),], columns=["ID", "ParentID", "ChildName"],)
+dtype_dict = {
+    "ID": sa_a.AutoNumber,
+    "ParentID": sa_a.LongInteger,
+    "ChildName": sa_a.ShortText(20),
+}
+df.to_sql("child", engine, if_exists="replace", index=False, dtype=dtype_dict)
 
 # now add primary keys and foreign key index
 sql1 = f"""\
@@ -29,9 +30,9 @@ ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"""
 sql3 = f"CREATE INDEX IX_child_ParentID ON child (ParentID)"
 
 with engine.begin() as conn:
-    conn.execute(sql1)
-    conn.execute(sql2)
-    conn.execute(sql3)
+    conn.execute(sa.text(sql1))
+    conn.execute(sa.text(sql2))
+    conn.execute(sa.text(sql3))
 print("Indexes created.")
 ```
 
@@ -48,6 +49,6 @@ ALTER TABLE child
    ON DELETE CASCADE
 """
 with engine.begin() as conn:
-    conn.execute(sql)
+    conn.execute(sa.text(sql))
 print("FK constraint created.")
 ```
