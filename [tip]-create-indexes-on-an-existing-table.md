@@ -30,9 +30,8 @@ ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"""
 sql3 = f"CREATE INDEX IX_child_ParentID ON child (ParentID)"
 
 with engine.begin() as conn:
-    conn.execute(sa.text(sql1))
-    conn.execute(sa.text(sql2))
-    conn.execute(sa.text(sql3))
+    for sql in [sql1, sql2, sql3]:
+        conn.execute(sa.text(sql))
 print("Indexes created.")
 ```
 
