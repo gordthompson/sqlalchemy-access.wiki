@@ -5,6 +5,7 @@ Contents:
 - FAQs and Tips
   - [[faq] fast_executemany does not work](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-fast_executemany-does-not-work)
   - [[faq] field (column) type summary](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bfaq%5D-field-(column)-type-summary)
+  - [[faq] upsert from DataFrame to existing table](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-upsert-from-DataFrame-to-existing-table)
   - [[pandas] specifying column (field) types for to_sql](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql)
   - [[pandas] to_sql creates Long Text (a.k.a. Memo) fields for string columns](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-to_sql-creates-Long-Text-(a.k.a.-Memo)-fields-for-string-columns)
   - [[pandas] working with 64 bit integer (BIGINT) values](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-working-with-64-bit-integer-(BIGINT)-values)
