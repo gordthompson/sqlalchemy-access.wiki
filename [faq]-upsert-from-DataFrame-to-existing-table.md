@@ -40,36 +40,26 @@ data_update.to_sql(
 )
 with engine.begin() as conn:
     #
-    # step 2: update
+    # step 2: upsert
+    # ref: https://stackoverflow.com/a/37014004/2144390
     sql = sa.text(
         f"""\
         UPDATE 
             {main_table_name} main
-            INNER JOIN 
+            RIGHT JOIN 
             {temp_table_name} tmp
             ON main.Institution = tmp.Institution 
                 AND main.City = tmp.City
-        SET main.Address = tmp.Address, main.ATMs = tmp.ATMs
-        """
-    )
-    conn.execute(sql)
-    #
-    # step 3: insert
-    sql = sa.text(
-        f"""\
-        INSERT INTO {main_table_name} (Institution, City, Address, ATMs)
-        SELECT Institution, City, Address, ATMs FROM {temp_table_name} tmp
-        WHERE NOT EXISTS (
-            SELECT * FROM {main_table_name} main
-            WHERE main.Institution = tmp.Institution
-                AND main.City = tmp.City
-            )
+        SET main.Institution = tmp.Institution,
+            main.City = tmp.City,
+            main.Address = tmp.Address, 
+            main.ATMs = tmp.ATMs
         """
     )
     conn.execute(sql)
 # exit "with" block to trigger commit
 
-# step 4: clean up
+# step 3: clean up
 with engine.begin() as conn:
     conn.execute(sa.text(f"DROP TABLE {temp_table_name}"))
 
