@@ -1,4 +1,4 @@
-Access SQL does not support "upserts" (e.g., `ON DUPLICATE KEY` or `INSERT ... ON CONFLICT`) but we can upsert from a DataFrame to Access using a temporary table, an UPDATE statement, and an INSERT statement. For example, if the existing table has a 2-column composite primary key the code would be something like this:
+Access SQL does not support "upserts" (e.g., `ON DUPLICATE KEY` or `INSERT ... ON CONFLICT`) but we can upsert from a DataFrame to Access using a temporary table and an UPDATE statement with an outer join. For example, if the existing table has a 2-column composite primary key the code would be something like this:
 
 ``` python
 import pandas as pd
