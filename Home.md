@@ -10,7 +10,7 @@ Contents:
   - [[pandas] specifying column (field) types for to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql())
   - [[pandas] to_sql() creates Long Text (a.k.a. Memo) fields for string columns](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-to_sql()-creates-Long-Text-(a.k.a.-Memo)-fields-for-string-columns)
   - [[pandas] working with 64 bit integer (BIGINT) values](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-working-with-64-bit-integer-(BIGINT)-values)
-  - [[pandas] writing BLOB columns with to_sql](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-writing-BLOB-columns-with-to_sql)
+  - [[pandas] writing BLOB columns with to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-writing-BLOB-columns-with-to_sql())
   - [[tip] create a new (empty) database file](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-create-a-new-(empty)-database-file)
   - [[tip] create indexes on an existing table](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-create-indexes-on-an-existing-table)
   - [[tip] use ExtendedAnsiSQL](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-use-ExtendedAnsiSQL)
