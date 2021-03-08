@@ -1,4 +1,4 @@
-When saving a DataFrame with `to_sql`, pandas makes some assumptions regarding the data types of the columns it creates. These assumptions are "safe" ones, intending to ensure that no data is lost. However, they may not be the best choices depending on your needs.
+When saving a DataFrame with `to_sql()`, pandas makes some assumptions regarding the data types of the columns it creates. These assumptions are "safe" ones, intending to ensure that no data is lost. However, they may not be the best choices depending on your needs.
 
 For example, this code ...
 
