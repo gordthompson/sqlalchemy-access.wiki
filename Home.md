@@ -7,7 +7,7 @@ Contents:
   - [[faq] field (column) type summary](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bfaq%5D-field-(column)-type-summary)
   - [[faq] support for Access_97 and earlier](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-support-for-Access_97-and-earlier)
   - [[faq] upsert from DataFrame to existing table](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-upsert-from-DataFrame-to-existing-table)
-  - [[pandas] specifying column (field) types for to_sql](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql)
+  - [[pandas] specifying column (field) types for to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql())
   - [[pandas] to_sql creates Long Text (a.k.a. Memo) fields for string columns](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-to_sql-creates-Long-Text-(a.k.a.-Memo)-fields-for-string-columns)
   - [[pandas] working with 64 bit integer (BIGINT) values](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-working-with-64-bit-integer-(BIGINT)-values)
   - [[pandas] writing BLOB columns with to_sql](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-writing-BLOB-columns-with-to_sql)
