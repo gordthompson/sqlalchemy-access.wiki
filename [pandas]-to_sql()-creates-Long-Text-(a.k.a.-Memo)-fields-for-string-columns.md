@@ -1,4 +1,4 @@
-String values in a pandas DataFrame column can be larger than the maximum length of an Access "Short Text" column (255 characters), so when using `to_sql` to create an Access table the columns are created as "Long Text" (a.k.a. "Memo") by default. This will be fine in many cases, but Long Text columns cannot be used in JOINs so you may want to coerce some columns to Short Text by using the `dtype` argument to `to_sql`.
+String values in a pandas DataFrame column can be larger than the maximum length of an Access "Short Text" column (255 characters), so when using `to_sql()` to create an Access table the columns are created as "Long Text" (a.k.a. "Memo") by default. This will be fine in many cases, but Long Text columns cannot be used in JOINs so you may want to coerce some columns to Short Text by using the `dtype` argument to `to_sql()`.
 
 For example:
 
