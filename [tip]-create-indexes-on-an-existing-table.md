@@ -5,7 +5,7 @@ import pandas as pd
 import sqlalchemy as sa
 import sqlalchemy_access as sa_a
 
-# create tables via to_sql
+# create tables via to_sql()
 df = pd.DataFrame([(1, "Homer"),], columns=["ID", "ParentName"],)
 dtype_dict = {"ID": sa_a.AutoNumber, "ParentName": sa_a.ShortText(20)}
 df.to_sql("parent", engine, if_exists="replace", index=False, dtype=dtype_dict)
