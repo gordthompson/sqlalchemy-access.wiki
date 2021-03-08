@@ -1,4 +1,4 @@
-When we create a table using `to_sql` the resulting table has no primary key or indexes. Fortunately it is easy to add them afterwards by issuing DDL commands. For example
+When we create a table using pandas' `to_sql()` method the resulting table has no primary key or indexes. Fortunately it is easy to add them afterwards by executing DDL statements. For example
 
 ```python
 import pandas as pd
