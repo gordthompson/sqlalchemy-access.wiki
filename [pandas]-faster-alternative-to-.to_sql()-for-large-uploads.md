@@ -69,4 +69,4 @@ os.remove(xlsx_path)
 print(f"{num_rows} rows inserted in {(perf_counter() - t0):0.1f} seconds")
 ```
 
-The one disadvantage of this approach is that it won't work on machines that only have the Access Database Engine redistributable installed; it requires a full install of Access (although installing the Access runtime might suffice).
+The one disadvantage of this approach is that it won't work on machines that only have the Access Database Engine redistributable installed; it requires a full install of Access. (Unfortunately the free Access Runtime won't work with this code, either).
