@@ -10,6 +10,7 @@ Contents:
   - [[pandas] faster alternative to .to_sql() for large uploads](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bpandas%5D-faster-alternative-to-.to_sql()-for-large-uploads)
   - [[pandas] specifying column (field) types for to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql())
   - [[pandas] to_sql() creates Long Text (a.k.a. Memo) fields for string columns](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-to_sql()-creates-Long-Text-(a.k.a.-Memo)-fields-for-string-columns)
+  - [[pandas] .to_sql(… , method="multi") does not work](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bpandas%5D-.to_sql%28%E2%80%A6-%2C-method%3D%22multi%22%29-does-not-work)
   - [[pandas] working with 64 bit integer (BIGINT) values](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-working-with-64-bit-integer-(BIGINT)-values)
   - [[pandas] writing BLOB columns with to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-writing-BLOB-columns-with-to_sql())
   - [[tip] create a new (empty) database file](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-create-a-new-(empty)-database-file)
