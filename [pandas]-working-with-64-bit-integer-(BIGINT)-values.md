@@ -16,13 +16,34 @@ df = pd.DataFrame([(12345678901,),], columns=['column1'])
 df.to_sql("my_table", engine, if_exists="replace", index=False)
 ```
 
-... because 12345678901 is too large to fit into a 32-bit signed integer. One workaround would be to specify the column type as ShortText:
+... because 12345678901 is too large to fit into a 32-bit signed integer.
+
+Workarounds include saving the column as ShortText …
 
 ```python
-import pandas as pd
-import sqlalchemy_access as sa_a
+df = pd.DataFrame(
+    [
+        (12345678901,),
+        (-12345678901,),
+    ],
+    columns=["column1"],
+)
+df["column1"] = df["column1"].astype(str)
+dtype_dict = {'column1': sa_a.ShortText(20)}
+df.to_sql("my_table", engine, index=False, if_exists="replace", dtype=dtype_dict)
+```
 
-df = pd.DataFrame([(12345678901,),], columns=['column1'])
-dtype_dict = {'column1': sa_a.ShortText(20)})
-df.to_sql("my_table", engine, if_exists="replace", index=False, dtype=dtype_dict)
+… or as Decimal
+
+```python
+df = pd.DataFrame(
+    [
+        (12345678901,),
+        (-12345678901,),
+    ],
+    columns=["column1"],
+)
+df["column1"] = df["column1"].astype(str)  # still need to convert the column to string!
+dtype_dict = {'column1': sa_a.Decimal(19, 0)}
+df.to_sql("my_table", engine, index=False, if_exists="replace", dtype=dtype_dict)
 ```
