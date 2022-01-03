@@ -2,11 +2,12 @@ Welcome to the sqlalchemy-access wiki!
 
 Contents:
 - [Getting Connected](https://github.com/sqlalchemy/sqlalchemy-access/wiki/Getting-Connected)
-- FAQs and Tips
+- FAQs, Tips, and Known Issues
   - [[faq] fast_executemany does not work](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-fast_executemany-does-not-work)
   - [[faq] field (column) type summary](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bfaq%5D-field-(column)-type-summary)
   - [[faq] support for Access_97 and earlier](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-support-for-Access_97-and-earlier)
   - [[faq] upsert from DataFrame to existing table](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bfaq%5D-upsert-from-DataFrame-to-existing-table)
+  - [[known issue] Incorrect reflection of columns' "nullable" status](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bknown-issue%5D-Incorrect-reflection-of-columns'-%22nullable%22-status)
   - [[pandas] faster alternative to .to_sql() for large uploads](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Bpandas%5D-faster-alternative-to-.to_sql()-for-large-uploads)
   - [[pandas] specifying column (field) types for to_sql()](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-specifying-column-(field)-types-for-to_sql())
   - [[pandas] to_sql() creates Long Text (a.k.a. Memo) fields for string columns](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Bpandas%5D-to_sql()-creates-Long-Text-(a.k.a.-Memo)-fields-for-string-columns)
