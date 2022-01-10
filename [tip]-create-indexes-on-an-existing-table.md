@@ -30,8 +30,8 @@ ALTER COLUMN ID {sa_a.AutoNumber.__visit_name__} PRIMARY KEY"""
 sql3 = f"CREATE INDEX IX_child_ParentID ON child (ParentID)"
 
 with engine.begin() as conn:
-    for sql in [sql1, sql2, sql3]:
-        conn.execute(sa.text(sql))
+    for statement in [sql1, sql2, sql3]:
+        conn.exec_driver_sql(statement)
 print("Indexes created.")
 ```
 
@@ -40,7 +40,7 @@ The `__visit_name__` variable inserts the correct DDL column type into the state
 We can also add a foreign key constraint like this:
 
 ```python
-sql = """\
+statement = """\
 ALTER TABLE child
    ADD CONSTRAINT FK_child_ParentID
    FOREIGN KEY (ParentID) REFERENCES parent (ID)
@@ -48,6 +48,6 @@ ALTER TABLE child
    ON DELETE CASCADE
 """
 with engine.begin() as conn:
-    conn.execute(sa.text(sql))
+    conn.exec_driver_sql(statement)
 print("FK constraint created.")
 ```
