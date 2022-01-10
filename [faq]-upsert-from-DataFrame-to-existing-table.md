@@ -12,7 +12,7 @@ temp_table_name = "zzzUpsertTemp"
 
 # initial state
 with engine.begin() as conn:
-    print(conn.execute(sa.text(f"SELECT * FROM {main_table_name}")).fetchall())
+    print(conn.exec_driver_sql(f"SELECT * FROM {main_table_name}").fetchall())
     """console output:
     [('ATB', 'Calgary', '555 5th St NE', 5), 
      ('TD', 'Calgary', '???', -1)]
@@ -43,8 +43,7 @@ with engine.begin() as conn:
     # step 2: upsert
     # ref: https://stackoverflow.com/a/37014004/2144390
     # note that the primary key for the main table is (Institution, City)
-    sql = sa.text(
-        f"""\
+    statement = f"""\
         UPDATE 
             {main_table_name} main
             RIGHT JOIN 
@@ -56,17 +55,16 @@ with engine.begin() as conn:
             main.Address = tmp.Address, 
             main.ATMs = tmp.ATMs
         """
-    )
-    conn.execute(sql)
+    conn.exec_driver_sql(statement)
 # exit "with" block to trigger commit
 
 # step 3: clean up
 with engine.begin() as conn:
-    conn.execute(sa.text(f"DROP TABLE {temp_table_name}"))
+    conn.exec_driver_sql(f"DROP TABLE {temp_table_name}")
 
 # final state
 with engine.begin() as conn:
-    print(conn.execute(sa.text(f"SELECT * FROM {main_table_name}")).fetchall())
+    print(conn.exec_driver_sql(f"SELECT * FROM {main_table_name}").fetchall())
     """console output:
     [('ATB', 'Calgary', '555 5th St NE', 5), 
      ('TD', 'Calgary', 'UPDATED: 1717 17th Ave SW', 7), 
