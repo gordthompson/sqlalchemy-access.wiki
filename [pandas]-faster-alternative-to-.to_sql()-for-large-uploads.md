@@ -1,4 +1,4 @@
-If you are using `.to_sql()` to upload a large DataFrame and are unhappy with the performance then you may want to consider using a different approach. On a very old (and slow) machine, the following code takes just over 400 seconds (almost 7 minutes) to execute:
+If you are using `.to_sql()` to upload a large DataFrame and are unhappy with the performance then you may want to consider using a different approach. On a very old (and slow) machine, the following code takes about 110 seconds (almost 2 minutes) to execute:
 
 ```python
 from time import perf_counter
@@ -32,7 +32,7 @@ df.to_sql(table_name, engine, index=False, if_exists="append")
 print(f"{num_rows} rows inserted in {(perf_counter() - t0):0.1f} seconds")
 ```
 
-After doing `pip install openpyxl` to enable `.to_excel()` and `pip install pywin32` to enable COM automation we can bypass `.to_sql()` (and therefore SQLAlchemy) completely and the same result is achieved in just under 30 seconds:
+After doing `pip install openpyxl` to enable `.to_excel()` and `pip install pywin32` to enable COM automation we can bypass `.to_sql()` (and therefore SQLAlchemy) completely and the same result is achieved in just under 10 seconds:
 
 ```python
 import os
@@ -56,17 +56,17 @@ table_name = "bulk_upload_test"
 
 xlsx_path = r"C:\Users\Gord\Desktop\bulk_upload_test.xlsx"
 df.to_excel(xlsx_path, index=False)
-msa = win32com.client.Dispatch("Access.Application")
-msa.OpenCurrentDatabase(accdb_path)
-acImport = 0
-acSpreadsheetTypeExcel12Xml = 10
-msa.DoCmd.TransferSpreadsheet(
-    acImport, acSpreadsheetTypeExcel12Xml, table_name, xlsx_path, True
+con = win32com.client.Dispatch("ADODB.Connection")
+con.Open(
+    "Provider=Microsoft.ACE.OLEDB.12.0;"
+    f"Data Source={accdb_path};"
 )
-msa.Quit()
+sql = f"""\
+INSERT INTO {table_name}
+SELECT * FROM [Sheet1$] IN \"{xlsx_path}\"'Excel 12.0 Macro;HDR=Yes'
+"""
+con.Execute(sql)
 os.remove(xlsx_path)
 
 print(f"{num_rows} rows inserted in {(perf_counter() - t0):0.1f} seconds")
 ```
-
-The one disadvantage of this approach is that it won't work on machines that only have the Access Database Engine redistributable installed; it requires a full install of Access. (Unfortunately the free Access Runtime won't work with this code, either).
