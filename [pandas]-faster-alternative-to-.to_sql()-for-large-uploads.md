@@ -32,7 +32,7 @@ df.to_sql(table_name, engine, index=False, if_exists="append")
 print(f"{num_rows} rows inserted in {(perf_counter() - t0):0.1f} seconds")
 ```
 
-After doing `pip install openpyxl` to enable `.to_excel()` and `pip install pywin32` to enable COM automation we can bypass `.to_sql()` (and therefore SQLAlchemy) completely and the same result is achieved in just under 10 seconds:
+After doing `pip install openpyxl` to enable `.to_excel()` and `pip install pywin32` to enable COM automation we can bypass `.to_sql()` (and therefore SQLAlchemy) completely and the same result is achieved in just under 8 seconds:
 
 ```python
 import os
@@ -62,7 +62,7 @@ con.Open(
     f"Data Source={accdb_path};"
 )
 sql = f"""\
-INSERT INTO {table_name}
+INSERT INTO [{table_name}]
 SELECT * FROM [Sheet1$] IN \"{xlsx_path}\"'Excel 12.0 Macro;HDR=Yes'
 """
 con.Execute(sql)
@@ -70,3 +70,4 @@ os.remove(xlsx_path)
 
 print(f"{num_rows} rows inserted in {(perf_counter() - t0):0.1f} seconds")
 ```
+(Workaround adapted from [this Stack Overflow answer](https://stackoverflow.com/a/70977554/2144390).)
