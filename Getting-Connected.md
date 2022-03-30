@@ -36,15 +36,17 @@ You can supply a typical ODBC connection string to create a "DSN-less" connectio
 ### Ordinary unprotected Access database
 
 ```python
-import urllib
-from sqlalchemy import create_engine
+import sqlalchemy as sa
 connection_string = (
     r"DRIVER={Microsoft Access Driver (*.mdb, *.accdb)};"
     r"DBQ=C:\Users\Public\test\sqlalchemy-access\sqlalchemy_test.accdb;"
     r"ExtendedAnsiSQL=1;"
 )
-connection_uri = f"access+pyodbc:///?odbc_connect={urllib.parse.quote_plus(connection_string)}"
-engine = create_engine(connection_uri)
+connection_url = sa.engine.URL.create(
+    "access+pyodbc",
+    query={"odbc_connect": connection_string}
+)
+engine = sa.create_engine(connection_url)
 ```
 
 ### Encrypted Database (database-level password)
@@ -52,6 +54,7 @@ engine = create_engine(connection_uri)
 Reflection of primary and foreign keys requires a second separate "ACE DAO" connection to the database, so we need to supply the password in two places.
 
 ```python
+import sqlalchemy as sa
 driver = "{Microsoft Access Driver (*.mdb, *.accdb)}"
 db_path = r"C:\Users\Public\test\sqlalchemy-access\gord_test.accdb"
 pwd = "tiger"
@@ -61,9 +64,11 @@ connection_string = (
     f"PWD={pwd};"
     f"ExtendedAnsiSQL=1;"
 )
-connection_uri = (
-    f"access+pyodbc://admin:{pwd}@/"
-    f"?odbc_connect={urllib.parse.quote_plus(connection_string)}"
+connection_url = sa.engine.URL.create(
+    "access+pyodbc",
+    username="admin",
+    password=pwd,
+    query={"odbc_connect": connection_string}
 )
-engine = sa.create_engine(connection_uri)
+engine = sa.create_engine(connection_url)
 ```
