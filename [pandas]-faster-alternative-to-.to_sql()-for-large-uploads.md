@@ -2,10 +2,10 @@ If you are using `.to_sql()` to upload a large DataFrame and are unhappy with th
 
 ```python
 from time import perf_counter
-import urllib
 
 import pandas as pd
 from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
 
 accdb_path = r"C:\Users\Public\test\sqlalchemy-access\gord_test.accdb"
 connection_string = (
@@ -13,8 +13,8 @@ connection_string = (
     f"DBQ={accdb_path};"
     "ExtendedAnsiSQL=1;"
 )
-connection_uri = f"access+pyodbc:///?odbc_connect={urllib.parse.quote_plus(connection_string)}"
-engine = create_engine(connection_uri)
+connection_url = URL.create("access+pyodbc", query={"odbc_connect": connection_string})
+engine = create_engine(connection_url)
 
 num_cols = 127
 num_rows = 1000
