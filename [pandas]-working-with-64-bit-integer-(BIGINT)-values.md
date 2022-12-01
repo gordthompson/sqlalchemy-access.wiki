@@ -21,6 +21,8 @@ df.to_sql("my_table", engine, if_exists="replace", index=False)
 Workarounds include saving the column as ShortText …
 
 ```python
+import sqlalchemy_access as sa_a
+
 df = pd.DataFrame(
     [
         (12345678901,),
@@ -36,6 +38,8 @@ df.to_sql("my_table", engine, index=False, if_exists="replace", dtype=dtype_dict
 … or as Decimal
 
 ```python
+import sqlalchemy_access as sa_a
+
 df = pd.DataFrame(
     [
         (12345678901,),
