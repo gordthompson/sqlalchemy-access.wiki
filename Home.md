@@ -19,3 +19,4 @@ Contents:
   - [[tip] create indexes on an existing table](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-create-indexes-on-an-existing-table)
   - [[tip] running Access stored queries that expect parameters](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Btip%5D-running-Access-stored-queries-that-expect-parameters)
   - [[tip] use ExtendedAnsiSQL](https://github.com/sqlalchemy/sqlalchemy-access/wiki/%5Btip%5D-use-ExtendedAnsiSQL)
+  - [[tip] using PyInstaller](https://github.com/gordthompson/sqlalchemy-access/wiki/%5Btip%5D-using-PyInstaller)
